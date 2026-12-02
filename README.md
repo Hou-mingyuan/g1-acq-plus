@@ -1,4 +1,25 @@
-# G1 ACQ Plus (`v9.6.0`) — Google AI Pro (5TB) & Ultra (20TB / 30TB) 全平台隐藏优惠终极工具箱（iOS 小火箭模块 + Android MuMu 脚本强拉）
+
+
+# 🇹🇷 【今日更新 · 2026-12-01 · `v9.7.0`】土区～三折～ 30TB 新 SKU 已替换上线！
+
+> [!IMPORTANT]
+> ## 🚀 今日最新更新（置顶醒目通知）
+> # **土区～三折～（30TB）新 SKU 已替换上线！支持双 App 通道！**
+> - ✅ **最新替换存活 SKU（土区～三折～ 30TB，约 ₺2,949.99/月 ≈ ¥585/月）**：
+>   1. **`com.google.one.30tb.m`** —— 适用 iOS **Google One App**（默认自动启用）
+>   2. **`com.google.GoogleMobile.30tb.m`** —— 适用 iOS **Google App（彩色 G 图标）**（默认模式下识别客户端自动切换，亦可在管理页一键固定）
+> - ✅ **土区 `Ultra 5x`（20TB）同步保留**：`g1.ios.20tb.m.v2` → **`g1.ios.20tb.m`**（土区 Apple ID 约 **₺1,989.99/月 ≈ ¥395/月**）。
+> - ⚠️ **老用户升级必看**：请在 Shadowrocket 模块页**左滑更新模块至 `v9.7.0`**；若此前手动点过旧版模板（本地缓存了已失效的 `g1.ios.30tb.m`），请用 Safari 打开 [`https://one.google.com/g1-sku-report`](https://one.google.com/g1-sku-report) 点击 **「恢复默认映射」** 或上方最新 **「🇹🇷 土区～三折～」** 模板！
+> - 🐦 **后续动态**：更多新通道发掘进展第一时间在官方推特 [`@zixunclub`](https://x.com/zixunclub) 同步！
+
+[![Twitter Contact](https://img.shields.io/badge/Twitter_%2F_X-@zixunclub-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/zixunclub)
+
+> 🐦 **有任何问题联系推特：[https://x.com/zixunclub](https://x.com/zixunclub)（`@zixunclub`）**  
+> ✦ **作者 / 归属**：`nnnnbbbplus`（[@Dgkncn](https://github.com/Dgkncn)）
+
+---
+
+# G1 ACQ Plus (`v9.7.0`) — Google AI Pro (5TB) & Ultra (20TB / 30TB) 全平台隐藏优惠终极工具箱（iOS 小火箭模块 + Android MuMu 脚本强拉）
 
 > **开源出处与致谢（Attribution & Credits）**
 > - **iOS 模块部分**基于开源项目 [**`crhywun/g1-acq`**](https://github.com/crhywun/g1-acq)（[@crhywun](https://github.com/crhywun)）扩展构建，同步了 `com.google.gemini.*` 命名空间引擎与本机可视化规则编辑器架构；感谢 [@duwqijlk](https://github.com/duwqijlk) 在 [PR #8](https://github.com/crhywun/g1-acq/pull/8) 中贡献的 **`com.google.gemini.2tb.ai.m.3month_ip_99p`** 实测方案。
@@ -13,9 +34,9 @@
 | 对比维度 | 🍎 **一、iOS 端（Shadowrocket 小火箭网页响应改写）** | 🤖 **二、Android 端（MuMu 模拟器 + Frida 脚本强拉 `BillingClient`）** |
 | :--- | :--- | :--- |
 | **底层结算通道** | **Apple App Store (`StoreKit 2`)** | **Google Play Store (`BillingClient` 原生内购接口)** |
-| **专属存活 SKU** | • **`com.google.gemini.2tb.ai.m.3month_ip_99p`**（**Pro 5TB 前 3 个月 99% OFF**，美区 **\$0.29/月**、印区 **\$0.11/月=0.05折**、印尼 **0.1折**）<br>• **`g1.ios.30tb.m`**（**真 Ultra 30TB 20x**，土区 Apple ID **₺2,949.99/月 ≈ ¥585/月**）<br>• **`g1.ios.20tb.m`**（**真 Ultra 20TB 5x**，土区 Apple ID **₺1,989.99/月 ≈ ¥395/月**） | • **`g1.2tb.ai.subs_variant`**（**Pro 5TB 12 个月 \$0 免费试用** + 3 个 6 个月免费 Offer，**最高可叠加至 24 个月 \$0 免费！**）<br>• **`g1.2tb.ai.12months_eft`** 及 **`.1` ~ `.20`**（**21 个独立 12 个月 \$0 免费池**）<br>• **`g1.2tb.ai.6months_eft.1` ~ `.26`**（**26 个独立 6 个月 \$0 免费池**）<br>• **`g1.2tb.ai.3months_eft.1` ~ `.30`**（**30 个独立 3 个月 \$0 免费池**）<br>• **`g1.2tb.ai.12months_ip_90p` / `75p`**（**全年 12 个月 \$1.99/月 或 \$4.99/月**） |
+| **专属存活 SKU** | • **`com.google.one.30tb.m`**（**土区～三折～ 30TB · Google One App 通道**，土区 Apple ID **₺2,949.99/月 ≈ ¥585/月**）<br>• **`com.google.GoogleMobile.30tb.m`**（**土区～三折～ 30TB · Google App 彩色G图标通道**，土区 Apple ID **约三折**）<br>• **`g1.ios.20tb.m`**（**真 Ultra 20TB 5x**，土区 Apple ID **₺1,989.99/月 ≈ ¥395/月**） | • **`g1.2tb.ai.subs_variant`**（**Pro 5TB 12 个月 \$0 免费试用** + 3 个 6 个月免费 Offer，**最高可叠加至 24 个月 \$0 免费！**）<br>• **`g1.2tb.ai.12months_eft`** 及 **`.1` ~ `.20`**（**21 个独立 12 个月 \$0 免费池**）<br>• **`g1.2tb.ai.6months_eft.1` ~ `.26`**（**26 个独立 6 个月 \$0 免费池**）<br>• **`g1.2tb.ai.3months_eft.1` ~ `.30`**（**30 个独立 3 个月 \$0 免费池**）<br>• **`g1.2tb.ai.12months_ip_90p` / `75p`**（**全年 12 个月 \$1.99/月 或 \$4.99/月**） |
 | **付款方式要求** | 绑定在 **iPhone App Store（媒体与购买项目）** 上的 Apple ID 付款方式或礼品卡（不校验 Google 账号绑卡） | 绑定在 **Google Play 账号** 上的外币卡（Visa / MasterCard）或当地电子钱包 |
-| **跨平台混用后果** | ❌ 如果把 Android 专属的 `g1.2tb.ai.12months_eft` 填进 iOS 小火箭，Apple Store 查无此 ID，点击必报 **`购买交易未完成，请尝试重新选择方案`**！ | ❌ 如果把 iOS 专属的 `com.google.gemini.*` 或 `g1.ios.*` 填进 Android 脚本，Google Play `BillingClient` 会返回 `0 offers`！ |
+| **跨平台混用后果** | ❌ 如果把 Android 专属的 `g1.2tb.ai.12months_eft` 填进 iOS 小火箭，Apple Store 查无此 ID，点击必报 **`购买交易未完成，请尝试重新选择方案`**！ | ❌ 如果把 iOS 专属的 `com.google.one.*`、`com.google.GoogleMobile.*`、`com.google.gemini.*` 或 `g1.ios.*` 填进 Android 脚本，Google Play `BillingClient` 会返回 `0 offers`！ |
 
 ---
 
@@ -28,7 +49,7 @@
 ```text
 https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/main/g1-acq-v8.sgmodule
 ```
-*(秒过缓存版本直链：`https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/v9.6.0/g1-acq-v8.sgmodule`)*
+*(秒过缓存版本直链：`https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/v9.7.0/g1-acq-v8.sgmodule`)*
 
 ## 2. iOS 端 HTTPS 解密证书开启与操作步骤（4 步搞定）
 1. **开启 HTTPS 解密并装证书**：
@@ -37,18 +58,21 @@ https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/main/g1-acq-v8.sgmodule
    - 打开 iPhone **系统设置 → 已下载描述文件** 完成安装；
    - 打开 iPhone **系统设置 → 通用 → 关于本机 → 滑到底部「证书信任设置」**，把 `Shadowrocket` 根证书右侧的开关打开（变成绿色）。
 3. **打开本机可视化管理与调试面板**：
-   - 用 Safari 访问：**[https://one.google.com/g1-sku-report](https://one.google.com/g1-sku-report)**（顶部显示 **`本机脚本已接管 · v9.6.0`**）。
-   - **装上模块默认已启用第 1 套存活方案（`$0.29 / 1元 / 0.05折开 Pro 5TB`）**，无需任何额外设置！如果想切换土区 Ultra 老档，点击对应卡片的「应用模板」即可。
+   - 用 Safari 访问：**[https://one.google.com/g1-sku-report](https://one.google.com/g1-sku-report)**（顶部显示 **`本机脚本已接管 · v9.7.0`**）。
+   - **装上模块默认已启用「🇹🇷 土区～三折～ 30TB + 土区 20TB」自适应规则**（在 **Google One App** 内自动映射 **`com.google.one.30tb.m`**，在 **Google App 彩色 G 图标** 内自动映射 **`com.google.GoogleMobile.30tb.m`**）！如果你之前保存过旧版规则，在页面中点击 **「恢复默认映射」** 或对应模板的 **「应用模板」** 即可。
 4. **进 App 调起 Apple Store 收银台**：
-   - 从手机后台**彻底上滑划掉 Google One App**（清除旧缓存），重新打开进入升级方案页 → 点击 **Ultra 5x (20TB)** 的订阅按钮 → 弹出 **Apple App Store 系统付款框**核对价格后确认即可！
+   - 确保 iPhone App Store 已登录 **土区 Apple ID**；
+   - 从手机后台**彻底上滑划掉 Google One App / Google App**（清除旧缓存），重新打开进入升级方案页 → 点击 **Ultra 20x (30TB)**（或 **Ultra 5x (20TB)**）订阅按钮 → 弹出 **Apple App Store 系统付款框**核对价格后确认即可！
 
-## 3. iOS 端 Pro / Ultra 方案存活状态实测表（2026-11-26 真机验证，失效方案已划线）
+## 3. iOS 端 Pro / Ultra 方案存活状态实测表（2026-12-01 最新更新，失效方案已划线）
 
-| 存活状态 | iOS 模板名称 | 源 SKU → 目标 SKU | 2026-11-26 iPhone 真机实测结果 |
+| 存活状态 | iOS 模板名称 | 源 SKU → 目标 SKU | 2026-12-01 最新状态与操作说明 |
 | :--- | :--- | :--- | :--- |
-| ✅ **100% 存活（默认启用）** | 🔥 **0.05折 / \$0.29 / 1元开 Pro 5TB** (`pro-1yuan`) | `g1.ios.20tb.m.v2` → **`com.google.gemini.2tb.ai.m.3month_ip_99p`** | **实测弹窗成功**！进升级页点 **Ultra 5x (20TB)**，Apple 弹窗显示 **`Google AI Pro (5 TB)`**：<br>• 🇺🇸 美区 Apple ID：**US\$0.29/月 × 3个月**（约 ¥2/月）<br>• 🇮🇳 印区 Apple ID：**₹10/月 × 3个月**（≈ \$0.11/月，**0.05 折**）<br>• 🇮🇩 印尼区 Apple ID：**Rp 3,000/月 × 3个月**（≈ \$0.18/月，**0.1 折**）<br>• 🇸🇬 新加坡 Apple ID：**S\$0.48/月 × 3个月**（**0.17 折**） |
-| ✅ **100% 存活（备选槽位）** | 🔥 **0.05折 / \$0.29 / 1元开 Pro 5TB** (`pro-1yuan-from-2tb`) | `g1.ios.2tb.ai.m` → **`com.google.gemini.2tb.ai.m.3month_ip_99p`** | **实测存活**！仅单条改写 Pro 按月槽位（不改年付避免同 ID 冲突），进升级页选「按月」点 **Pro 5TB** 即可弹窗 |
-| ✅ **100% 存活（真 Ultra 唯一低价）** | 🇹🇷 **土区真 Ultra 30TB (20x) & 20TB 老定价直购** (`tr-ultra-legacy`) | `g1.ios.30tb.ai.pro.m` → **`g1.ios.30tb.m`**<br>`g1.ios.20tb.m.v2` → **`g1.ios.20tb.m`** | **实测弹窗成功**！需配合 **土区 Apple ID**：<br>• **真 Ultra 30TB (20x)**：**₺2,949.99/月（≈ ¥585/月，3 折）**<br>• **真 Ultra 20TB (5x)**：**₺1,989.99/月（≈ ¥395/月，4.1 折）**<br>*(注：若用美区 Apple ID 点此模板，弹窗会显示美区老档原价 \$99.99)* |
+| ✅ **存活（默认启用·Google One App）** | 🇹🇷 **土区～三折～ 30TB (Google One App) & 20TB** (`tr-ultra-legacy`) | `g1.ios.30tb.ai.pro.m` → **`com.google.one.30tb.m`**<br>`g1.ios.20tb.m.v2` → **`g1.ios.20tb.m`** | **12-01 最新替换上线**（需配合 **土区 Apple ID**）：<br>• ✅ **30TB (三折)**：**Google One App** 内点 Ultra 20x 调起 **`com.google.one.30tb.m`**（**₺2,949.99/月 ≈ ¥585/月，约三折**）<br>• ✅ **20TB (5x)**：点 Ultra 5x 调起 **`g1.ios.20tb.m`**（**₺1,989.99/月 ≈ ¥395/月**） |
+| ✅ **存活（Google App 彩色G图标专用）** | 🇹🇷 **土区～三折～ 30TB (GoogleMobile) & 20TB** (`tr-ultra-gmobile`) | `g1.ios.30tb.ai.pro.m` → **`com.google.GoogleMobile.30tb.m`**<br>`g1.ios.20tb.m.v2` → **`g1.ios.20tb.m`** | **12-01 最新替换上线**（需配合 **土区 Apple ID**）：<br>• 打开 **Google App（彩色 G 图标）→ 右上角头像 → Google One 管理** → 点 Ultra 20x 调起 **`com.google.GoogleMobile.30tb.m`**（默认模式下自动识别客户端切换，也可手动应用本模板） |
+| ✅ **存活（双槽位同页双挂）** | 🇹🇷 **土区～三折～ 双 30TB SKU 同页挂载** (`tr-ultra-dual`) | `g1.ios.30tb.ai.pro.m` → **`com.google.one.30tb.m`**<br>`g1.ios.2tb.ai.m` → **`com.google.GoogleMobile.30tb.m`**<br>`g1.ios.20tb.m.v2` → **`g1.ios.20tb.m`** | 同一页面同时挂齐两个土区三折 30TB SKU：点 **Ultra 20x** 触发 `com.google.one.30tb.m`，点 **Pro 按月** 触发 `com.google.GoogleMobile.30tb.m`，方便快速实测 |
+| ⚠️ **部分风控/待核验** | 🔥 **0.05折 / \$0.29 / 1元开 Pro 5TB** (`pro-1yuan` / `pro-1yuan-from-2tb`) | `g1.ios.20tb.m.v2`（或 `g1.ios.2tb.ai.m`）→ `com.google.gemini.2tb.ai.m.3month_ip_99p` | 12-01 起部分地区/账号已被官方风控拦截，仅保留于管理面板供测试备查 |
+| ❌ **已封堵失效** | ~~🇹🇷 旧版 `g1.ios.30tb.m`~~ | ~~`g1.ios.30tb.ai.pro.m` → `g1.ios.30tb.m`~~ | **已被封堵**，请更新至 `v9.7.0` 改用上方 **`com.google.one.30tb.m`** / **`com.google.GoogleMobile.30tb.m`** |
 | ⚠️ **可弹窗但促销已停** | ~~💎 2TB / Pro 5TB · 全年 12个月 1折 (90p)~~ (`pro-12months-90p`) | ~~`g1.ios.2tb.ai.m` → `g1.2tb.ai.12months_ip_90p`~~ | **iOS 端实测促销已关**：商品 ID 在 Apple Store 仍存在可弹窗，但首年 \$1.99 促销属性已被关闭，iOS 弹窗直接回退显示原价 **US\$19.99/月**（Android Play 端仍可用） |
 | ❌ **已拉闸下架** | ~~⚡ 真 Ultra 20TB / 30TB · 三个月 2.5折 (75p)~~ (`ultra-75p`) | ~~`g1.ios.20tb.m.v2` → `g1.20tb.3months_ip_75p.acq`~~<br>~~`g1.ios.30tb.ai.pro.m` → `g1.ai.ultra.3months_ip_75p.acq`~~ | **实测已拉闸**：Apple Store 已下架 `.acq` 75p 商品，点击直接报 `购买交易未完成` |
 | ❌ **已拉闸下架** | ~~🎁 真 Ultra 20TB / 30TB · 1个月 \$0 免费试用~~ (`ultra-1m-free`) | ~~`g1.ios.20tb.m.v2` → `g1.20tb.1month_eft.acq`~~<br>~~`g1.ios.30tb.ai.pro.m` → `g1.ai.ultra.1month_eft.acq`~~ | **实测已拉闸**：iOS 端点击报 `购买交易未完成` |
@@ -153,9 +177,15 @@ adb shell "su -c 'am start -n com.google.android.apps.subscriptions.red/com.goog
 
 ---
 
+## 📬 联系方式与问题反馈 (Contact & Links)
+
+- 🐦 **有问题联系推特 / X**：[https://x.com/zixunclub](https://x.com/zixunclub)（`@zixunclub`）
+- 🤝 **友情链接**：[LinuxDo 开源社区 (https://linux.do/)](https://linux.do/)
+- ⭐ 如果本项目对你有帮助，欢迎点个 **Star** 支持！
+
 <div align="center">
 
-# 📢 **有问题联系推特：[https://x.com/zixunclub](https://x.com/zixunclub)**
+### 📢 **有任何问题联系推特：[https://x.com/zixunclub](https://x.com/zixunclub)**
 
 [![Twitter Follow](https://img.shields.io/badge/X%20(Twitter)-%40zixunclub-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/zixunclub)
 

@@ -3,11 +3,11 @@
 
 (function () {
   var ROOT = "https://one.google.com/g1-sku-report";
-  var VERSION = "v9.6.0";
-  var COLLECTOR_VERSION = "g1-acq-v9.6-mappings";
+  var VERSION = "v9.7.0";
+  var COLLECTOR_VERSION = "g1-acq-v9.7-mappings";
   var DEBUG_KEY = "g1.debug.logs.v1";
   var MODE_NAMES = {
-    discount75: "Ultra 三个月 75p（2.5折）",
+    discount75: "默认模式：土区～三折～ 30TB (One/GoogleApp 自适应) + 土区 20TB",
     custom: "手动映射",
     trial: "Ultra 1个月免费试用优先（历史模式）",
     discount: "Ultra 三个月一折优先（历史模式）"
@@ -22,7 +22,7 @@
 function createG1MappingConfig(store) {
   var KEY = "g1.sku.mappings.v1";
   var LIMIT = 30;
-  var DEFAULT_REVISION = "defaults-v9-99p";
+  var DEFAULT_REVISION = "defaults-v9.7-tr30tb";
   var SOURCE_PREFIX = "g1.ios.2tb.";
   var READ_ERROR = "本地映射存储暂未就绪，本次保持响应原样。";
   var CONFIG_ERROR = "映射配置格式异常，当前暂停改写；请恢复默认后重新编辑。";
@@ -33,16 +33,51 @@ function createG1MappingConfig(store) {
 
   function defaults() {
     return [
-      { id: "default-20tb", match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true }
+      { id: "default-30tb", match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
+      { id: "default-30tb-legacy", match: "exact", from: "g1.ios.30tb.m", to: "com.google.one.30tb.m", enabled: true },
+      { id: "default-20tb", match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true }
     ];
   }
 
   function presets() {
     return [
       {
+        id: "tr-ultra-legacy",
+        title: "✅ [存活·默认推荐] 🇹🇷 土区～三折～ 30TB (Google One App) & 20TB 老定价直购",
+        description: "【2026-12-01 最新更新】将 30TB (Ultra 20x) 替换为 Google One App 存活老定价 SKU com.google.one.30tb.m（土区约三折 ₺2,949.99/月 ≈ ¥585/月），并保留 20TB (Ultra 5x) -> g1.ios.20tb.m（₺1,989.99/月 ≈ ¥395/月）。需配合土区 Apple ID，在「Google One App」内点 Ultra 20x / 5x 订阅！（默认模式下若检测到 Google App 会自动切换为 GoogleMobile 编号）",
+        replaceAll: true,
+        rules: [
+          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.30tb.m", to: "com.google.one.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true }
+        ]
+      },
+      {
+        id: "tr-ultra-gmobile",
+        title: "✅ [存活·Google App专用] 🇹🇷 土区～三折～ 30TB (彩色G图标 GoogleMobile) & 20TB",
+        description: "【2026-12-01 最新更新】将 30TB (Ultra 20x) 替换为 Google App（彩色 G 图标）专属老定价 SKU com.google.GoogleMobile.30tb.m（土区约三折），同时保留 20TB -> g1.ios.20tb.m。操作：挂土区 Apple ID，打开「Google App（彩色 G 图标）→ 右上角头像 → Google One 管理」点 Ultra 20x！",
+        replaceAll: true,
+        rules: [
+          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.GoogleMobile.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.30tb.m", to: "com.google.GoogleMobile.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true }
+        ]
+      },
+      {
+        id: "tr-ultra-dual",
+        title: "✅ [双槽位同页双挂] 🇹🇷 土区～三折～ 同时挂载 com.google.one.30tb.m + GoogleMobile.30tb.m",
+        description: "把两个土区三折 30TB SKU 同时挂到同一页面的两个按钮：点「Ultra 20x (30TB)」触发 com.google.one.30tb.m，点「Pro 5TB 按月」触发 com.google.GoogleMobile.30tb.m，点「Ultra 5x (20TB)」触发 g1.ios.20tb.m！无需来回切模板即可在当前 App 内连点实测。",
+        replaceAll: true,
+        rules: [
+          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.2tb.ai.m", to: "com.google.GoogleMobile.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true }
+        ]
+      },
+      {
         id: "pro-1yuan",
-        title: "✅ [存活·默认启用] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（前三月 99% OFF）",
-        description: "【2026-11-26 真机实测 100% 存活】仅把 Ultra 5x (20TB) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p（立减99%）。美区实测 $0.29/月、印度区 ₹10/月 ($0.11=0.05折)、印尼区 Rp 3,000/月 ($0.18=0.1折)、新加坡区 S$0.48/月！操作：进升级页点 Ultra 5x (20TB)，到手 Google AI Pro 5TB。",
+        title: "⚠️ [待核验/部分封堵] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（前三月 99% OFF）",
+        description: "仅把 Ultra 5x (20TB) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p（立减99%）。注：12-01 起部分地区/账号该促销通道已被风控拉闸，若弹窗报错请切回上方「土区～三折～」模板。",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true }
@@ -50,27 +85,17 @@ function createG1MappingConfig(store) {
       },
       {
         id: "pro-1yuan-from-2tb",
-        title: "✅ [存活·备选入口] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（改 2TB AI 月付槽位）",
-        description: "【2026-11-26 真机实测存活】仅把 Pro 月付 (g1.ios.2tb.ai.m) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p，不改年付避免同 ID 冲突。操作：进升级页选「按月」点 Pro 5TB。",
+        title: "⚠️ [待核验/部分封堵] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（改 2TB AI 月付槽位）",
+        description: "仅把 Pro 月付 (g1.ios.2tb.ai.m) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p，不改年付避免同 ID 冲突。",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.2tb.ai.m", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true }
         ]
       },
       {
-        id: "tr-ultra-legacy",
-        title: "✅ [存活·土区真Ultra唯一低价] 🇹🇷 土区 Ultra 30TB (20x) & 20TB 老定价直购",
-        description: "【2026-11-26 真机实测 100% 存活】剥离 .v2 与 .ai.pro 后缀，调用 Apple Store 未涨价老 SKU：土区 30TB 仅 ₺2,949.99/月（约¥585/月，3折），20TB 仅 ₺1,989.99/月（约¥395/月，4.1折）。（需土区 Apple ID，美区 ID 弹窗显示美区原价）",
-        replaceAll: true,
-        rules: [
-          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "g1.ios.30tb.m", enabled: true },
-          { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true }
-        ]
-      },
-      {
         id: "pro-12months-90p",
         title: "⚠️ [可弹窗但促销已停·回退原价] <s>2TB / Pro 5TB · 全年 12个月 1折 (90p)</s>",
-        description: "【2026-11-26 实测：商品 ID 仍存在可弹窗，但 Apple Store 后台已关闭 $1.99 首年 1 折属性，弹窗显示原价 $19.99/月】仅把 g1.ios.2tb.ai.m 改写为 g1.2tb.ai.12months_ip_90p。",
+        description: "【实测：商品 ID 仍存在可弹窗，但 Apple Store 后台已关闭 $1.99 首年 1 折属性，弹窗显示原价 $19.99/月】仅把 g1.ios.2tb.ai.m 改写为 g1.2tb.ai.12months_ip_90p。",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.2tb.ai.m", to: "g1.2tb.ai.12months_ip_90p", enabled: true }
@@ -79,7 +104,7 @@ function createG1MappingConfig(store) {
       {
         id: "ultra-75p",
         title: "❌ [已拉闸下架] <s>真 Ultra 20TB / 30TB · 三个月 2.5折 (75p)</s>",
-        description: "【2026-11-26 实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.3months_ip_75p.acq 与 g1.ai.ultra.3months_ip_75p.acq 已从 iOS App Store 下架，仅留档备查。",
+        description: "【实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.3months_ip_75p.acq 与 g1.ai.ultra.3months_ip_75p.acq 已从 iOS App Store 下架，仅留档备查。",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.3months_ip_75p.acq", enabled: true },
@@ -89,7 +114,7 @@ function createG1MappingConfig(store) {
       {
         id: "ultra-1m-free",
         title: "❌ [已拉闸下架] <s>真 Ultra 20TB / 30TB · 1个月 $0 免费试用</s>",
-        description: "【2026-11-26 实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.1month_eft.acq 与 g1.ai.ultra.1month_eft.acq 在 iOS 端已不可用，仅留档备查。",
+        description: "【实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.1month_eft.acq 与 g1.ai.ultra.1month_eft.acq 在 iOS 端已不可用，仅留档备查。",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.1month_eft.acq", enabled: true },
@@ -116,20 +141,20 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-4-ultra-g1",
-        title: "🕵️ 10槽位批量探测包 D（真 Ultra 20TB/30TB · g1.* & g1.ios.* 免费/折扣家族）",
-        description: "专测真 Ultra (20TB / 30TB) 在 g1.* 与 g1.ios.* 命名空间下的 10 个候选优惠档（含 1month_eft.acq、3months_ip_75p.acq、3months_ip_80p、g1.ios.20tb.m、g1.ios.30tb.m 等）。应用后挨个点页面上 10 个按钮看哪个能弹出真 Ultra 低价收银台！",
+        title: "🕵️ 10槽位批量探测包 D（真 Ultra 20TB/30TB · One/GoogleMobile/g1.* 家族）",
+        description: "专测真 Ultra (20TB / 30TB) 在 com.google.one.*、com.google.GoogleMobile.* 与 g1.ios.* 命名空间下的 10 个候选档（含 com.google.one.30tb.m、com.google.GoogleMobile.30tb.m、com.google.one.20tb.m、com.google.GoogleMobile.20tb.m 等）。应用后挨个点页面上 10 个按钮实测！",
         replaceAll: true,
         rules: [
-          { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.1month_eft.acq", enabled: true },
-          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "g1.ai.ultra.1month_eft.acq", enabled: true },
-          { match: "exact", from: "g1.ios.2tb.ai.m", to: "g1.20tb.3months_ip_75p.acq", enabled: true },
-          { match: "exact", from: "g1.ios.2tb.ai.a", to: "g1.ai.ultra.3months_ip_75p.acq", enabled: true },
-          { match: "exact", from: "g1.ios.2tb.m", to: "g1.20tb.3months_ip_80p", enabled: true },
-          { match: "exact", from: "g1.ios.2tb.a", to: "g1.20tb.3months_ip_90p.acq", enabled: true },
-          { match: "exact", from: "g1.ios.helium.m", to: "g1.ai.ultra.3months_ip_90p.acq", enabled: true },
-          { match: "exact", from: "g1.ios.helium.a", to: "g1.ios.20tb.m.3month_ip_99p", enabled: true },
-          { match: "exact", from: "g1.ios.100gb.m", to: "g1.ios.20tb.m", enabled: true },
-          { match: "exact", from: "g1.ios.100gb.a", to: "g1.ios.30tb.m", enabled: true }
+          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.2tb.ai.m", to: "com.google.GoogleMobile.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.2tb.ai.a", to: "com.google.one.20tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.2tb.m", to: "com.google.GoogleMobile.20tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.2tb.a", to: "com.google.one.30tb.y", enabled: true },
+          { match: "exact", from: "g1.ios.helium.m", to: "com.google.GoogleMobile.30tb.y", enabled: true },
+          { match: "exact", from: "g1.ios.helium.a", to: "com.google.one.2tb.y", enabled: true },
+          { match: "exact", from: "g1.ios.100gb.m", to: "com.google.GoogleMobile.2tb.y", enabled: true },
+          { match: "exact", from: "g1.ios.100gb.a", to: "g1.ios.2tb.y", enabled: true }
         ]
       },
       {
@@ -152,20 +177,20 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-2-g1ios",
-        title: "🕵️ 10槽位批量探测包 B（g1.ios.* & com.google.one.* 隐藏促销家族）",
-        description: "探测 g1.ios.* 与 com.google.one.* 命名空间下的 99p/90p/免费试用与老定价档（含 g1.ios.2tb.y 年付老档、g1.ios.20tb.m、g1.ios.30tb.m 等 10 个 ID）。同样挨个点页面按钮测试哪个能唤起 Apple 弹窗！",
+        title: "🕵️ 10槽位批量探测包 B（g1.ios.* & com.google.one.* & GoogleMobile.* 老定价家族）",
+        description: "探测 g1.ios.*、com.google.one.* 与 com.google.GoogleMobile.* 命名空间下的老定价与隐藏促销档（含 com.google.one.30tb.m、com.google.GoogleMobile.30tb.m、g1.ios.20tb.m、g1.ios.2tb.y 等 10 个 ID）。同样挨个点页面按钮测试哪个能唤起 Apple 弹窗！",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true },
-          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "g1.ios.30tb.m", enabled: true },
-          { match: "exact", from: "g1.ios.2tb.ai.m", to: "g1.ios.2tb.ai.m.3month_ip_99p", enabled: true },
+          { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.2tb.ai.m", to: "com.google.GoogleMobile.30tb.m", enabled: true },
           { match: "exact", from: "g1.ios.2tb.ai.a", to: "g1.ios.2tb.ai.m.12month_ip_90p", enabled: true },
           { match: "exact", from: "g1.ios.2tb.m", to: "com.google.one.2tb.ai.m.3month_ip_99p", enabled: true },
           { match: "exact", from: "g1.ios.2tb.a", to: "g1.ios.2tb.y", enabled: true },
           { match: "exact", from: "g1.ios.helium.m", to: "g1.ios.2tb.ai.m.1month_eft", enabled: true },
           { match: "exact", from: "g1.ios.helium.a", to: "g1.ios.2tb.ai.m.3month_eft", enabled: true },
-          { match: "exact", from: "g1.ios.100gb.m", to: "g1.2tb.ai.3months_ip_90p.acq", enabled: true },
-          { match: "exact", from: "g1.ios.100gb.a", to: "g1.2tb.ai.12months_ip_75p", enabled: true }
+          { match: "exact", from: "g1.ios.100gb.m", to: "com.google.one.10tb.m", enabled: true },
+          { match: "exact", from: "g1.ios.100gb.a", to: "com.google.GoogleMobile.10tb.m", enabled: true }
         ]
       }
     ];
@@ -173,12 +198,12 @@ function createG1MappingConfig(store) {
 
   function validSku(value) {
     return typeof value === "string" &&
-      /^(?:g1\.|com\.google\.(?:one|gemini)\.)[A-Za-z0-9._-]{0,159}[A-Za-z0-9_-]$(?![\s\S])/.test(value);
+      /^(?:g1\.|com\.google\.(?:one|gemini|GoogleMobile)\.)[A-Za-z0-9._-]{0,159}[A-Za-z0-9_-]$(?![\s\S])/.test(value);
   }
 
   function validPrefix(value) {
     return typeof value === "string" &&
-      /^(?:g1\.|com\.google\.(?:one|gemini)\.)[A-Za-z0-9._-]{1,159}\.$(?![\s\S])/.test(value);
+      /^(?:g1\.|com\.google\.(?:one|gemini|GoogleMobile)\.)[A-Za-z0-9._-]{1,159}\.$(?![\s\S])/.test(value);
   }
 
   function hasFields(value, fields, allowExtra) {
@@ -206,7 +231,7 @@ function createG1MappingConfig(store) {
           (rule.match !== "exact" && rule.match !== "prefix") ||
           !(rule.match === "exact" ? validSku(rule.from) : validPrefix(rule.from)) ||
           !validSku(rule.to) || typeof rule.enabled !== "boolean") {
-        return invalidRules("请填写完整 SKU；前缀需以点结尾，目标需为 g1.、com.google.one. 或 com.google.gemini. 编号。");
+        return invalidRules("请填写完整 SKU；前缀需以点结尾，目标需为 g1.、com.google.one.、com.google.gemini. 或 com.google.GoogleMobile. 编号。");
       }
       if (rule.from === rule.to) return invalidRules("原始 SKU 与目标 SKU 相同，请填写不同的目标。");
       if (ids[rule.id]) return invalidRules("规则标识重复，请刷新管理页后重试。");
@@ -598,13 +623,13 @@ function createG1MappingConfig(store) {
     return isFinite(number) && number > 0 ? Math.floor(number) : 0;
   }
   function sku(value) {
-    return typeof value === "string" && /^(?:g1\.|com\.google\.(?:one|gemini)\.)[A-Za-z0-9._-]{1,160}$/.test(value) ? value : "";
+    return typeof value === "string" && /^(?:g1\.|com\.google\.(?:one|gemini|GoogleMobile)\.)[A-Za-z0-9._-]{1,160}$/.test(value) ? value : "";
   }
   function rows(value, withTime, defaultTarget) {
     if (!Array.isArray(value)) return [];
     return value.slice(0, 300).filter(function (row) {
       return row && typeof row.id === "string" &&
-        /^(?:g1\.|com\.google\.(?:one|gemini)\.)[A-Za-z0-9._-]{1,160}$/.test(row.id);
+        /^(?:g1\.|com\.google\.(?:one|gemini|GoogleMobile)\.)[A-Za-z0-9._-]{1,160}$/.test(row.id);
     }).map(function (row) {
       var out = { id: row.id, count: count(row.count) };
       if (withTime) {
@@ -851,7 +876,7 @@ function createG1MappingConfig(store) {
     preset: "模板已保存到本机；对应规则已启用，下一次匹配的方案页响应会读取新配置。",
     saved: "映射已保存到本机；下一次方案页响应会读取这些规则。",
     deleted: "映射规则已删除；采集和执行历史保持原样。",
-    reset: "已恢复默认三条映射；采集和执行历史保持原样。"
+    reset: "已恢复默认土区～三折～ 30TB (com.google.one.30tb.m / GoogleMobile 自适应) + 20TB 映射；采集和执行历史保持原样。"
   };
   var notice = query("notice");
   var noticeText = method === "GET" && config.updatedAt && Object.prototype.hasOwnProperty.call(notices, notice) ? notices[notice] : "";
@@ -905,21 +930,27 @@ function createG1MappingConfig(store) {
       revisionInput() + "<input type=hidden name=id value=\"" + escape(rule.id) + "\">" +
       "<div class=fields><label>匹配方式<select name=match required>" + select + "</select></label>" +
       "<label class=check><input type=checkbox name=enabled value=1" + (draft.enabled ? " checked" : "") + ">启用这条规则</label>" +
-      "<label>原始 SKU<input name=from type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini)\\.)[A-Za-z0-9._\\-]{1,160}\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
-      escape(draft.from.slice(0, 300)) + "\" placeholder=\"g1.ios.20tb.m.v2\"></label>" +
-      "<label>目标 SKU<input name=to type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini)\\.)[A-Za-z0-9._\\-]{0,159}[A-Za-z0-9_\\-]\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
-      escape(draft.to.slice(0, 300)) + "\" placeholder=\"g1.20tb.3months_ip_75p.acq\"></label></div>" +
+      "<label>原始 SKU<input name=from type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini|GoogleMobile)\\.)[A-Za-z0-9._\\-]{1,160}\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
+      escape(draft.from.slice(0, 300)) + "\" placeholder=\"g1.ios.30tb.ai.pro.m\"></label>" +
+      "<label>目标 SKU<input name=to type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini|GoogleMobile)\\.)[A-Za-z0-9._\\-]{0,159}[A-Za-z0-9_\\-]\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
+      escape(draft.to.slice(0, 300)) + "\" placeholder=\"com.google.one.30tb.m\"></label></div>" +
       "<div class=actions><button class=primary type=submit name=action value=upsert>" + (isNew ? "添加并保存" : "保存这条映射") + "</button>" +
       (isNew ? "" : "<button class=delete type=submit name=action value=delete formnovalidate>删除这条映射</button>") + "</div></fieldset></form>";
   }
   function mappingEditor() {
+    var hasLegacyBlocked30tb = validConfig && config.customized && config.rules.some(function (rule) {
+      return rule.enabled && rule.to === "g1.ios.30tb.m";
+    });
     var parts = ["<section id=mapping-editor><h2>映射管理</h2>",
       "<p>修改原始 SKU、目标 SKU 或启用状态后，点击该条的保存按钮。</p>",
       "<p><strong>当前启用 " + enabledCount + " 条 / 共 " + config.rules.length + " 条</strong>，最多 " + engine.limit + " 条。</p>",
       "<p>配置保存时间（UTC）：" + escape(config.updatedAt || "正在使用内建默认值，尚未手动保存") + "</p>"];
+    if (hasLegacyBlocked30tb) {
+      parts.push("<p class=error role=alert>⚠️ 检测到本机仍保存着旧版已封堵的 <code>g1.ios.30tb.m</code> 规则！请在上方「预制映射模板」一键应用最新土区～三折～模板（<code>com.google.one.30tb.m</code> 或 <code>com.google.GoogleMobile.30tb.m</code>），或点击下方「恢复默认映射」。</p>");
+    }
     if (!validConfig) parts.push("<p class=error role=alert>" + escape(config.error) + "</p>");
     else if (applied) parts.push("<p class=success>最近一次映射执行已读取当前配置；当次改写 " + report.test.hitCount + " 次。</p>");
-    else parts.push("<p class=note>等待下一次方案页响应读取当前配置；保存后重新进入 Google App 方案页，再刷新这里核对。</p>");
+    else parts.push("<p class=note>等待下一次方案页响应读取当前配置；保存后重新进入 Google One App / Google App 方案页，再刷新这里核对。</p>");
     if (validConfig && enabledCount === 0) parts.push("<p class=note>当前没有启用的规则：继续采集，响应正文保持原样。</p>");
     if (!writable) parts.push("<p class=error>本地映射存储暂未就绪，编辑按钮已停用。</p>");
     parts.push("<p class=note>完整 SKU 优先；前缀规则按更长的前缀优先，前缀需以点结尾。停用的规则不参与匹配；每个原始编号只替换一次，目标不会继续串联替换。</p>");
@@ -932,7 +963,7 @@ function createG1MappingConfig(store) {
     if (config.rules.length >= engine.limit) parts.push("<p class=note>已达到规则上限，删除一条后即可新增。</p>");
     parts.push("<form class=reset method=get action=\"" + ROOT + "\">" + revisionInput() +
       "<button type=submit name=action value=reset" + (!writable ? " disabled" : "") + ">恢复默认映射</button></form>",
-      "<p class=note>恢复默认会把当前规则替换为 2TB 12个月90p、20TB / 30TB 三个月75p三条内建规则；采集和执行历史保留。</p></section>");
+      "<p class=note>恢复默认会把当前规则替换为最新土区～三折～ 30TB（com.google.one.30tb.m，Google App 下自动切 com.google.GoogleMobile.30tb.m）与土区 20TB（g1.ios.20tb.m）内建规则；采集和执行历史保留。</p></section>");
     return parts.join("");
   }
   var latestScan = report.scan.recentResponses.length ?
@@ -941,7 +972,7 @@ function createG1MappingConfig(store) {
     "记录来自本版采集脚本；按响应时间与计数判断是否产生了新记录。" :
     report.scan.version ? "旧采集记录；尚未保存本版采集响应记录。" : "尚未保存本版采集响应记录。";
   var configuredOffers = config.mode === "discount75" ?
-    "当前默认的 20TB / 30TB 使用 Ultra 三个月 75p（2.5折），没有备用档。" :
+    "当前默认启用土区～三折～ 30TB（Google One App 用 com.google.one.30tb.m，Google App 自动切 com.google.GoogleMobile.30tb.m）与土区 20TB（g1.ios.20tb.m）。" :
     config.mode === "custom" ? "当前使用手动映射，目标以映射管理中的启用规则为准。" : "当前映射配置未就绪，暂停改写。";
   var statuses = {
     "rewritten": "已执行字符串替换",

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="256" viewBox="0 0 896 256" role="img" aria-label="今日最新更新 v9.7.0：土区三折 30TB 新 SKU com.google.one.30tb.m 与 com.google.GoogleMobile.30tb.m 已替换上线">
+  <defs>
+    <filter id="alert-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#065f46" flood-opacity="0.16" />
+    </filter>
+    <linearGradient id="alert-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="55%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#eff6ff" />
+    </linearGradient>
+    <linearGradient id="alert-top-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="50%" stop-color="#0d9488" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="badge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <pattern id="hazard-stripe" width="24" height="24" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="12" height="24" fill="#059669" fill-opacity="0.10" />
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="6" y="6" width="884" height="240" rx="20" />
+    </clipPath>
+  </defs>
+
+  <rect x="6" y="6" width="884" height="240" rx="20" fill="#ecfdf5" filter="url(#alert-shadow)" />
+
+  <g clip-path="url(#card-clip)">
+    <rect x="6" y="6" width="884" height="240" fill="url(#alert-bg)" />
+    <rect x="6" y="6" width="884" height="14" fill="url(#alert-top-bar)" />
+    <rect x="6" y="20" width="884" height="10" fill="url(#hazard-stripe)" />
+    <text x="590" y="224" fill="#059669" fill-opacity="0.06" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="92" font-weight="900">UPDATE</text>
+  </g>
+
+  <rect x="6" y="6" width="884" height="240" rx="20" fill="none" stroke="#059669" stroke-width="2.5" />
+
+  <!-- Update Date Pill -->
+  <rect x="36" y="40" width="330" height="32" rx="16" fill="url(#badge-grad)" />
+  <circle cx="56" cy="56" r="5" fill="#ffffff" />
+  <text x="70" y="61" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="800" letter-spacing="0.5">今日更新 · 2026-12-01 · v9.7.0 新通道上线</text>
+
+  <!-- Main Headline -->
+  <text x="36" y="110" fill="#064e3b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="31" font-weight="900" letter-spacing="0.3">🇹🇷 土区～三折～ 30TB 新 SKU 已替换上线！</text>
+
+  <!-- Highlighted Surviving SKUs Box -->
+  <rect x="36" y="124" width="824" height="46" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8" />
+  <text x="52" y="153" fill="#065f46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18.5" font-weight="800">✅ com.google.one.30tb.m  |  ✅ com.google.GoogleMobile.30tb.m</text>
+
+  <!-- Subheadline + Bottom Action Bar -->
+  <rect x="36" y="182" width="824" height="48" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#a7f3d0" stroke-width="1.2" />
+  <text x="52" y="203" fill="#065f46" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="800">🚀 支持 Google One App 与 Google App（彩色G图标）自适应改写，土区 5x (20TB) 同步保留</text>
+  <text x="52" y="222" fill="#1e3a8a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">请在小火箭左滑更新模块至 v9.7.0（旧手动规则请在 g1-sku-report 点恢复默认） · 官方推特 @zixunclub</text>
+</svg>
